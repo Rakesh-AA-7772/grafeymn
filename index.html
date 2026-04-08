@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graph2Equation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Graph to Equation</p>
+        <h1>Draw a curve. Get the best-fit equation.</h1>
+        <p class="subtext">
+          Sketch on the canvas, then let the app compare multiple models and pick the closest match.
+        </p>
+      </div>
+      <div class="hero-badges">
+        <span>Canvas Drawing</span>
+        <span>Regression Engine</span>
+        <span>Equation Picker</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel canvas-panel">
+        <div class="panel-head">
+          <h2>Graph Board</h2>
+          <div class="mini-note">Tip: draw left to right for the cleanest fit</div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="graphCanvas" width="900" height="560"></canvas>
+        </div>
+
+        <div class="controls">
+          <button id="fitBtn">Find Equation</button>
+          <button id="clearBtn" class="secondary">Clear</button>
+          <button id="undoBtn" class="secondary">Undo Last Stroke</button>
+          <button id="sampleBtn" class="secondary">Load Sample Curve</button>
+
+          <label class="toggle">
+            <input type="checkbox" id="liveFitToggle" checked />
+            <span>Live fit</span>
+          </label>
+        </div>
+
+        <div class="status-row">
+          <div>
+            <p class="label">Best Equation</p>
+            <p id="equationText" class="equation-output">Draw something to begin.</p>
+          </div>
+          <div>
+            <p class="label">Model</p>
+            <p id="modelText" class="model-output">—</p>
+          </div>
+          <div>
+            <p class="label">Fit Score</p>
+            <p id="scoreText" class="score-output">—</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel side-panel">
+        <div class="panel-head">
+          <h2>How it works</h2>
+        </div>
+
+        <div class="info-card">
+          <h3>What it tries</h3>
+          <p>
+            Linear, quadratic, cubic, exponential, logarithmic, and sine models.
+            It chooses the one with the lowest error.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Best for</h3>
+          <p>
+            Smooth graphs, school math shapes, growth curves, waves, and parabolas.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Reality check</h3>
+          <p>
+            This is a smart approximation tool. Many graphs can share the same visible shape,
+            so the app aims for the closest simple equation.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Next upgrades</h3>
+          <p>
+            Add piecewise fitting, Bezier detection, neural curve recognition, export to LaTeX,
+            and point-by-point snapping.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <span id="pointCount">0</span>
+            <small>points</small>
+          </div>
+          <div class="stat">
+            <span id="strokeCount">0</span>
+            <small>strokes</small>
+          </div>
+          <div class="stat">
+            <span id="rmsError">—</span>
+            <small>RMS error</small>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="regression.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
